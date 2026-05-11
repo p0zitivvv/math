@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quest - Случайные Величины</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax for nice formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div id="app" class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="function-square" class="logo-icon"></i>
+                <h2>Math Quest</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" id="nav-path-main">
+                    <i data-lucide="map"></i>
+                    <span>Основы СВ</span>
+                </button>
+                <button class="nav-btn" id="nav-profile">
+                    <i data-lucide="user"></i>
+                    <span>Профиль</span>
+                </button>
+            </nav>
+
+            <div class="user-stats">
+                <div class="stat-badge xp-badge">
+                    <i data-lucide="zap"></i>
+                    <span id="user-xp">0 XP</span>
+                </div>
+                <div class="stat-badge level-badge">
+                    <i data-lucide="star"></i>
+                    <span id="user-lvl">Ур 1</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-view">
+
+            <!-- Learning Path View (Home) -->
+            <div class="view" id="view-path">
+                <header class="view-header">
+                    <h1>Теория Вероятностей</h1>
+                    <p>Изучите основы случайных величин в игровом формате.</p>
+                </header>
+
+                <div class="learning-path" id="path-container">
+                    <!-- Path nodes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Active Lesson View -->
+            <div class="view hidden" id="view-lesson">
+                <div class="lesson-header">
+                    <button class="btn-icon" id="btn-back" title="Покинуть урок">
+                        <i data-lucide="x"></i>
+                    </button>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="lesson-progress"></div>
+                    </div>
+                </div>
+
+                <div class="lesson-workspace">
+                    <!-- Left: Instructions & Theory -->
+                    <div class="theory-panel">
+                        <h2 id="lesson-title">Название урока</h2>
+                        <div class="lesson-content" id="lesson-content">
+                            <!-- Injected HTML -->
+                        </div>
+                        <div class="lesson-task">
+                            <h3><i data-lucide="target"></i> Задание</h3>
+                            <p id="lesson-task-text">Описание задания будет здесь.</p>
+                        </div>
+                        <div id="ai-mentor" class="hidden">
+                            <div class="mentor-bubble">
+                                <i data-lucide="bot"></i>
+                                <span id="mentor-text">Попробуйте еще раз!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editor/Input & Results -->
+                    <div class="practice-panel">
+                        <div class="editor-header">
+                            <span><i data-lucide="pen-tool"></i> Решение задачи</span>
+                            <button id="btn-check" class="btn-primary">Проверить</button>
+                        </div>
+                        <div class="editor-container">
+                            <div class="math-input-wrapper">
+                                <input type="text" id="answer-input" placeholder="Введите ваш ответ..."
+                                    autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="results-header">
+                            <span><i data-lucide="message-square"></i> Комментарий</span>
+                        </div>
+                        <div class="results-container" id="results-container">
+                            <div class="empty-state">Введите ответ и нажмите «Проверить»</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer: Feedback & Continue -->
+                <div class="lesson-footer hidden" id="lesson-footer">
+                    <div class="feedback-banner" id="feedback-banner">
+                        <div class="feedback-icon" id="feedback-icon"><i data-lucide="check-circle"></i></div>
+                        <div class="feedback-text">
+                            <h3 id="feedback-title">Отличная работа!</h3>
+                            <p id="feedback-desc">Вы верно решили задачу.</p>
+                        </div>
+                    </div>
+                    <button id="btn-continue" class="btn-primary">Продолжить</button>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div class="view hidden" id="view-profile">
+                <header class="view-header">
+                    <h1>Ваш профиль</h1>
+                </header>
+                <div class="profile-card">
+                    <div class="avatar"><i data-lucide="user"></i></div>
+                    <div class="profile-info">
+                        <h2>Математик</h2>
+                        <p>Всего XP: <span id="profile-xp">0</span></p>
+                        <p>Пройдено уроков: <span id="profile-lessons">0</span></p>
+                    </div>
+                </div>
+                <button id="btn-reset" class="btn-danger" style="margin-top:20px;">Сбросить прогресс</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div id="celebration-overlay" class="hidden">
+        <div class="confetti" style="font-size: 64px;">🎓</div>
+        <h2>Урок пройден!</h2>
+        <p>Получено +<span id="reward-xp">10</span> XP.</p>
+        <button id="btn-finish-lesson" class="btn-primary">Вернуться к пути</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
